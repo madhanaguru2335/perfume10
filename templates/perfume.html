@@ -1,0 +1,622 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<!-- <ul class="flex flex-col md:flex-row gap-4 mt-4 md:mt-0">
+    <li>
+    <a href="wishlist.html">❤️ Wishlist</a>
+</li>
+
+<li>
+    <a href="cart.html">🛒 Cart</a>
+</li>
+</ul> -->
+
+
+<body>
+        <!-- <div class="flex flex-col md:flex-row gap-4 p-4">
+
+        <div class="bg-blue-500 text-white p-4 w-full md:w-1/2">
+            Left Box
+        </div>
+
+        <div class="bg-green-500 text-white p-4 w-full md:w-1/2">
+            Right Box
+        </div>
+
+    </div> -->
+
+
+<nav class="bg-blue-500 text-white p-4">
+    <div class="flex justify-between items-center">
+
+        <h1 class="text-2xl font-bold">Midni8ht</h1>
+
+        <button onclick="toggleMenu()" class="md:hidden text-3xl">
+            ⋮
+        </button>
+
+    </div>
+    <ul id="menu"
+        class="hidden md:flex flex-col md:flex-row gap-4 mt-4 md:mt-0 text-right md:justify-end">
+
+        <li><a href="#">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="wishlist.html">❤️ Wishlist</a></li>
+        <li><a href="cart.html">🛒 Cart</a></li>
+    </ul>
+</nav>
+
+
+<div class="w-full ">
+   <img class="banner1"
+     src="{% static 'image/banner 1.jpg' %}"
+     alt="Banner">
+</div>
+
+<!-- 
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 p-4">
+
+      <div class="border rounded-lg p-2">
+        <img src="{% static 'image/p1.jpg' %}" class="w-full rounded-lg" alt="">
+        <h3 class="mt-2 font-bold">Perfume 1</h3>
+        <p class="text-green-600">₹499</p>
+    </div> -->
+
+    <h2 class="text-2xl font-bold p-4">
+    Django Products
+</h2>
+
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4 p-4">
+
+    {% for product in products %}
+
+    <div class="border rounded-lg p-2 shadow">
+
+        <img src="{% static product.image %}"
+             class="w-full h-40 object-contain"
+             alt="{{ product.name }}">
+
+        <h3 class="font-bold">{{ product.name }}</h3>
+
+        <p class="text-green-600">₹{{ product.price }}</p>
+
+        <form action="{% url 'add_to_cart' product.id %}" method="POST">
+            {% csrf_token %}
+
+            <button type="submit"
+                    class="bg-blue-500 text-white p-2 rounded">
+                🛒 Add to Cart
+            </button>
+        </form>
+
+    </div>
+
+    {% empty %}
+    <p>No products in database</p>
+    {% endfor %}
+
+</section>
+
+
+<section  class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 p-3 md:p-4">
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product1.html">
+        <img src="{% static 'image/Alpha Male Perfume for Men _ Luxury Arabian Fragrance.jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Alpha Male Perfume')">
+    ❤️
+</button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product2.html">
+        <img src="{% static 'image/1020769071802254587.jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Perfume 2')">
+    ❤️
+</button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product3.html">
+        <img src="{% static 'image/537546905568310170.jpg ' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product4.html">
+        <img src="{% static 'image/Arabian Aroma Seduction Ice Eau de Parfum for Men, Fresh Citrus & Fruity Fragrance _ Long Lasting Perfume for Man (50 Ml).jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product5.html">
+        <img src="{% static 'image/Armaf Club de Nuit Intense Man – The Ultimate Power Fragrance for Men.jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+   <button onclick="addToWishlist('Armaf Club de Nuit Intense')">
+    ❤️
+</button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+<div class="border rounded-lg p-2 shadow">
+    <a href="product6.html">
+        <img src="{% static 'image/Aventus Eau de Parfum 3_3 oz for men.jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product7.html">
+        <img src="{% static 'image/Bella Vita Luxury CEO Man.jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product8.html">
+        <img src="{% static 'image/BellaVita SKAI Aquatic Eau De Cologne 100ml _ Fresh Aquatic Perfume For Men 2026.jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product9.html">
+        <img src="{% static 'image/Bellavita Honey Oud — perfume de mujer.jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product10.html">
+        <img src="{% static 'image/Best Summer Fragrances for Men to Smell Sharp and Fresh.jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+ <div class="border rounded-lg p-2 shadow">
+    <a href="product11.html">
+        <img src="{% static 'image/Best.jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product12.html">
+        <img src="{% static 'image/Blue - Mandy Stoller.jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product13.html">
+        <img src="{% static 'image/Gentleman by Givenchy Eau de Parfum For Men 100ml.jpg ' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product14.html">
+        <img src="{% static 'image/Jean Paul Gaultier _Le Beau_ Le parfum Intense.jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product15.html">
+        <img src="{% static 'image/Jean Paul Gaultier Le Male Le Parfum Eau de Parfum Intense (Men) _ Nordstrom.jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+<div class="border rounded-lg p-2 shadow">
+    <a href="product16.html">
+        <img src="{% static 'image/Khamrah Qahwa 100ml EDP By Lattafa (Unisex).jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product17.html">
+        <img src="{% static 'image/Viktor & Rolf Spicebomb Eau De Toilette Spray for….jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product18.html">
+        <img src="{% static 'image/🔥 O perfume que grita LUXO_ Não é só fragrância é….jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product19.html">
+        <img src="{% static 'image/🔥 Rasasi Hawas For Men - The Ultimate Masculine Fragrance! Shop Now! 💯.jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+  <div class="border rounded-lg p-2 shadow">
+    <a href="product20.html">
+        <img src="{% static 'image/Lattafa Khamrah - Vanilla, Warm Spicy, Amber, Cinnamon -  3_40 Ounce _ 100 ml.jpg' %}"
+             alt="Versace Eros"
+             class="w-full h-40 md:h-48 object-contain rounded-lg">
+    </a>
+    <h3 class="font-bold mt-2">
+        Versace Eros
+    </h3>
+    <p class="text-green-600">
+    ₹3499
+</p>
+
+<div class="flex gap-2 mt-2">
+    <button onclick="addToWishlist('Versace Eros')" class="bg-pink-500 p-2 rounded">
+        ❤️
+    </button>
+
+    <button onclick="addToCart('Versace Eros', 3499)" class="bg-blue-500 text-white p-2 rounded">
+        🛒 Cart
+    </button>
+</div>
+</div>
+
+
+</section>
+
+
+
+
+
+<script src="{% static 'script.js' %}"></script>
+<script src="{% static 'product.js' %}"></script>
+</body>
+</html>

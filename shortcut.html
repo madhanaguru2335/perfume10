@@ -1,0 +1,76 @@
+<!-- 1..20 | ForEach-Object {
+
+    $number = $_
+
+    @"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product $number</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+    <nav class="bg-blue-500 text-white p-4">
+        <a href="perfume.html">← Back to Shop</a>
+    </nav>
+
+    <div class="flex flex-col md:flex-row gap-6 p-6 bg-white">
+
+        <img
+            src="image/product$number.jpg"
+            class="w-full md:w-1/2 h-80 object-contain"
+            alt="Product $number"
+        >
+
+        <div>
+
+            <h1 class="text-2xl font-bold">
+                Product $number
+            </h1>
+
+            <p class="text-green-600 text-xl mt-3">
+                ₹999
+            </p>
+
+            <button
+                onclick="addToCart('Product $number', 999)"
+                class="bg-blue-500 text-white p-3 rounded mt-4">
+                🛒 Add to Cart
+            </button>
+
+            <button
+                onclick="addToWishlist('Product $number')"
+                class="bg-pink-500 text-white p-3 rounded mt-4">
+                ❤️ Wishlist
+            </button>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+"@ | Set-Content -Path "product$number.html" -Encoding UTF8
+
+} -->
+
+
+
+
+
+
+
+<!-- 1..20 | ForEach-Object { New-Item -ItemType File -Name "product$_.html" } -->
+
+
+<!-- ctrl+alt+i (chatbot open shortcut) -->
+
+

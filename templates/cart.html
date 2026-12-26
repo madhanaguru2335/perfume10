@@ -1,0 +1,77 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Cart</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+    <nav class="bg-blue-500 text-white p-4">
+        <a href="{% url 'home' %}">
+            ← Back to Shop
+        </a>
+    </nav>
+
+    <h1 class="text-2xl font-bold p-4">
+        🛒 My Cart
+    </h1>
+
+    <div class="p-4">
+
+        {% for item in items %}
+
+        <div class="bg-white p-4 mb-3 rounded-lg shadow">
+
+            <img
+                src="{% static item.product.image %}"
+                alt="{{ item.product.name }}"
+                class="w-32 h-32 object-contain">
+
+            <h2 class="font-bold mt-2">
+                {{ item.product.name }}
+            </h2>
+
+            <p class="text-green-600">
+                ₹{{ item.product.price }}
+            </p>
+
+            <p>
+                Quantity: {{ item.quantity }}
+            </p>
+
+        </div>
+
+        {% empty %}
+
+        <p>Your cart is empty.</p>
+
+        {% endfor %}
+
+        <h2 class="text-xl font-bold mt-4">
+            Total: ₹{{ total }}
+        </h2>
+
+        {% if items %}
+
+<a href="{% url 'checkout' %}"
+   class="inline-block bg-green-600 text-white px-6 py-3 rounded mt-4">
+
+    Proceed to Checkout
+
+</a>
+
+{% endif %}
+
+    </div>
+
+</body>
+</html>

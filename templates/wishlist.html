@@ -1,0 +1,52 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+    <nav class="bg-blue-500 text-white p-4">
+        <a href="{% url 'home' %}">← Back to Shop</a>
+    </nav>
+
+    <h1 class="text-2xl font-bold p-4">
+        ❤️ My Wishlist
+    </h1>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 p-4">
+
+        {% for item in items %}
+
+        <div class="bg-white p-3 rounded-lg shadow">
+
+            <img src="{% static item.product.image %}"
+                 alt="{{ item.product.name }}"
+                 class="w-full h-40 object-contain">
+
+            <h3 class="font-bold mt-2">
+                {{ item.product.name }}
+            </h3>
+
+            <p class="text-green-600">
+                ₹{{ item.product.price }}
+            </p>
+
+        </div>
+
+        {% empty %}
+
+        <p>Your wishlist is empty.</p>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html> 

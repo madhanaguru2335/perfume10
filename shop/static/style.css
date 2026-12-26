@@ -1,0 +1,8 @@
+.banner1{
+    width: 3000px;
+    height: auto;
+    display: block;
+    padding: 5px;
+    border-color:10px solid pink ;
+    border-radius: 10px;
+}

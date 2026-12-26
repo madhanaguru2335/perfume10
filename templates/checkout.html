@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Midni8ht</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+    <nav class="bg-blue-500 text-white p-4">
+        <a href="{% url 'cart' %}">← Back to Cart</a>
+    </nav>
+
+    <main class="max-w-xl mx-auto bg-white p-6 mt-6 rounded-lg shadow">
+
+        <h1 class="text-2xl font-bold mb-5">
+            Checkout
+        </h1>
+
+        <p class="font-bold mb-4">
+            Total: ₹{{ total }}
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="full_name">Full Name</label>
+            <input
+                id="full_name"
+                type="text"
+                name="full_name"
+                required
+                maxlength="100"
+                class="border p-3 w-full mb-4 rounded">
+
+            <label for="phone">Phone Number</label>
+            <input
+                id="phone"
+                type="tel"
+                name="phone"
+                required
+                maxlength="15"
+                class="border p-3 w-full mb-4 rounded">
+
+            <label for="address">Delivery Address</label>
+            <textarea
+                id="address"
+                name="address"
+                required
+                class="border p-3 w-full mb-4 rounded"></textarea>
+
+            <button
+                type="submit"
+                class="bg-blue-500 text-white p-3 rounded w-full">
+                Place Order
+            </button>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

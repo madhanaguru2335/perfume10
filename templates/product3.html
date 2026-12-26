@@ -1,0 +1,67 @@
+﻿{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product 3</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+    <nav class="bg-blue-500 text-white p-4">
+        <a href="/">← Back to Shop</a>
+    </nav>
+
+    <div class="flex flex-col md:flex-row gap-6 p-6 bg-white">
+
+        <img
+            src="{% static 'image/537546905568310170.jpg' %}"
+            class="w-full md:w-1/2 h-80 object-contain"
+            alt="Product 3"
+        >
+
+        <div>
+
+            <h1 class="text-2xl font-bold">
+                Bellavita goat man
+            </h1>
+
+            <p class="text-green-600 text-xl mt-3">
+                ₹449
+            </p>
+
+        <form action="{% url 'add_to_cart' 4 %}" method="POST">
+    {% csrf_token %}
+
+    <button type="submit"
+            class="bg-blue-500 text-white p-3 rounded mt-4">
+        🛒 Add to Cart
+    </button>
+</form>
+
+            <form action="{% url 'add_to_wishlist' 4 %}" method="POST">
+    {% csrf_token %}
+
+    <button type="submit"
+            class="bg-pink-500 text-white p-3 rounded mt-4">
+        ❤️ Wishlist
+    </button>
+</form>
+
+        </div>
+
+    </div>
+
+    <h2 class="text-2xl font-bold p-4">Related Products</h2>
+
+<div id="relatedProducts" class="grid grid-cols-2 md:grid-cols-4 gap-4 p-4"></div>
+
+<script src="{% static 'script.js' %}"></script>
+<script src="{% static 'related.js' %}?v=2"></script>
+</body>
+</html>
